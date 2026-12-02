@@ -231,6 +231,98 @@
         .author-info h4 { font-weight: 700; font-size: 1rem; }
         .author-info p { font-size: 0.85rem; opacity: 0.8; }
 
+        /* ---------- MODERN FAQ SECTION ---------- */
+        .faq { 
+            padding: 6rem 2rem; 
+            background: var(--white); 
+        }
+        .faq-container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+        }
+        .faq-list { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 1rem; 
+        }
+        .faq-item {
+            background: var(--light);
+            border-radius: 16px;
+            border: 2px solid transparent;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .faq-item:hover { 
+            border-color: var(--primary-light); 
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+        .faq-item.active { 
+            border-color: var(--primary); 
+            box-shadow: var(--shadow);
+            background: var(--white);
+        }
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 1.5rem 1.75rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--dark);
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+        .faq-question:hover { color: var(--primary); }
+        .faq-question .faq-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .faq-item.active .faq-question .faq-icon { 
+            transform: rotate(45deg); 
+            background: var(--danger); 
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 1.75rem;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 1.75rem 1.75rem;
+        }
+        .faq-answer p { 
+            color: var(--gray); 
+            font-size: 0.98rem; 
+            line-height: 1.8; 
+            margin: 0; 
+        }
+        .faq-answer a { 
+            color: var(--primary); 
+            font-weight: 600; 
+            text-decoration: none; 
+        }
+        .faq-answer a:hover { 
+            text-decoration: underline; 
+        }
+
+        /* ---------- CONTACT ---------- */
         .contact { padding: 6rem 2rem; background: var(--white); }
         .contact-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
         .contact-info h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--dark); }
@@ -312,7 +404,7 @@
             .hero-title { font-size: 2.5rem; }
             .hero-stats { flex-direction: column; gap: 1.5rem; align-items: center; }
             .hero-img-wrapper img { height: 350px; }
-            .floating-card { display: none; } /* Hide floating cards on very small screens to reduce clutter */
+            .floating-card { display: none; }
 
             .section-title { font-size: 2rem; }
             .features-grid, .services-grid, .products-grid { grid-template-columns: 1fr; }
@@ -331,6 +423,10 @@
             
             .about-image-badge { padding: 1rem; bottom: 10px; right: 10px; }
             .about-image-badge h3 { font-size: 1.5rem; }
+
+            .faq-question { padding: 1.25rem 1.25rem; font-size: 1rem; }
+            .faq-answer { padding: 0 1.25rem; }
+            .faq-item.active .faq-answer { padding: 0 1.25rem 1.5rem; }
         }
 
         @media (max-width: 480px) {
@@ -363,6 +459,7 @@
             <li><a href="#about">About Us</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#products">Products</a></li>
+            <li><a href="#faq">FAQ</a></li>
             <li><a href="#testimonials">Testimonials</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
@@ -379,6 +476,7 @@
                 <li><a href="#about">About Us</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#products">Products</a></li>
+                <li><a href="#faq">FAQ</a></li>
                 <li><a href="#testimonials">Testimonials</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -685,6 +783,82 @@
             </div>
         </section>
 
+        <!-- MODERN FAQ SECTION -->
+        <section class="faq" id="faq">
+            <div class="faq-container">
+                <div class="section-header">
+                    <span class="section-tag"><i class="fas fa-question-circle"></i> FAQ</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-subtitle">Find quick answers to the most common questions about our services and products.</p>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>How do I book a veterinary visit for my livestock?</span>
+                            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>You can book a visit by calling us directly at <a href="tel:0795671181">0795 671 181</a>, messaging us on <a href="https://wa.me/254795671181" target="_blank" rel="noopener noreferrer">WhatsApp</a>, or filling out the contact form on this website. We offer same-day on-farm visits for emergencies and scheduled visits for routine check-ups.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Do you treat all types of livestock, including pets?</span>
+                            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes. We treat cattle, goats, sheep, poultry, pigs, and pets such as dogs and cats. Whether it's a routine health check or an emergency, our team is equipped to handle all types of animals.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Are your products genuine and approved?</span>
+                            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Absolutely. We stock only genuine, approved veterinary drugs, vaccines, feeds, and agrochemicals from trusted manufacturers. Every product we sell is quality-checked to ensure safety and effectiveness for your animals and crops.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Do you offer emergency services outside business hours?</span>
+                            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, we provide 24/7 emergency support. If your animal needs urgent attention at night, on a weekend, or during a holiday, just call <a href="tel:0795671181">0795 671 181</a> and we will respond as quickly as possible.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Where are you located and do you serve my area?</span>
+                            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We are based in Serem, Vihiga County, Kenya. We serve farmers across Vihiga and surrounding counties. For on-farm visits, contact us to confirm whether we can reach your location and to arrange a convenient time.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Can I get advice on animal nutrition and breeding?</span>
+                            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes. Our farm consultancy and extension services cover nutrition advice, breeding programs, disease control, and general farm management. We also offer farmer training and field visits to help you implement best practices.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>How much does a veterinary consultation cost?</span>
+                            <span class="faq-icon"><i class="fas fa-plus"></i></span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Consultation fees depend on the type of visit (on-farm or in-clinic), the animal, and the services required. Please call us at <a href="tel:0795671181">0795 671 181</a> for a quick quote — we keep our pricing transparent and fair.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="testimonials" id="testimonials">
             <div class="testimonials-container">
                 <div class="section-header">
@@ -799,6 +973,7 @@
                     <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
                     <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
                     <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                    <li><a href="#faq"><i class="fas fa-chevron-right"></i> FAQ</a></li>
                     <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
                 </ul>
             </div>
@@ -814,7 +989,7 @@
             <div class="footer-column">
                 <h4>Support</h4>
                 <ul>
-                    <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                    <li><a href="#faq"><i class="fas fa-chevron-right"></i> FAQ</a></li>
                     <li><a href="#"><i class="fas fa-chevron-right"></i> Delivery Info</a></li>
                     <li><a href="#"><i class="fas fa-chevron-right"></i> Return Policy</a></li>
                     <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
@@ -844,21 +1019,20 @@
             mobileNav.classList.add('active');
             mobileOverlay.classList.add('active');
             mobileMenuBtn.setAttribute('aria-expanded', 'true');
-            document.body.style.overflow = 'hidden'; // Prevent scrolling
+            document.body.style.overflow = 'hidden';
         }
 
         function closeMenu() {
             mobileNav.classList.remove('active');
             mobileOverlay.classList.remove('active');
             mobileMenuBtn.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = ''; // Restore scrolling
+            document.body.style.overflow = '';
         }
 
         mobileMenuBtn.addEventListener('click', openMenu);
         closeMenuBtn.addEventListener('click', closeMenu);
         mobileOverlay.addEventListener('click', closeMenu);
 
-        // Close menu when a link is clicked
         mobileLinks.forEach(link => {
             link.addEventListener('click', closeMenu);
         });
@@ -877,6 +1051,25 @@
             document.getElementById('contactForm').reset();
         }
 
+        // FAQ Accordion Logic (modern behaviour)
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                // Close all other items
+                faqItems.forEach(other => {
+                    other.classList.remove('active');
+                    other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                });
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                    question.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
         // Scroll animations
         const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
         const observer = new IntersectionObserver((entries) => {
@@ -889,10 +1082,9 @@
 
         document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-        // Smooth scroll for desktop links
+        // Smooth scroll for internal links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
-                // Only prevent default if it's a valid internal link
                 const targetId = this.getAttribute('href');
                 if (targetId !== '#') {
                     e.preventDefault();
